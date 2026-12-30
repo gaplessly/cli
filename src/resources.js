@@ -3,7 +3,7 @@
 // an endpoint added to the API without a command here fails CI.
 export const RESOURCES = {
   organization: { path: '/api/v1/organization', list: false, summary: 'Your organization profile' },
-  clients: { path: '/api/v1/clients', list: true, summary: 'Client directory' },
+  guests: { path: '/api/v1/guests', list: true, summary: 'Guest directory' },
   services: { path: '/api/v1/services', list: true, summary: 'Services you offer (appointments)' },
   providers: { path: '/api/v1/providers', list: true, summary: 'Staff who take appointments' },
   appointments: { path: '/api/v1/appointments', list: true, range: true, summary: 'Appointments, filterable by start time' },

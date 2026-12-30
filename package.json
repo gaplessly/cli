@@ -1,7 +1,7 @@
 {
   "name": "@gaplessly/cli",
-  "version": "0.1.0",
-  "description": "Command-line client for the Gaplessly booking API. Read your clients, appointments, reservations and more as JSON.",
+  "version": "0.2.0",
+  "description": "Command-line client for the Gaplessly booking API. Read your guests, appointments, reservations and more as JSON.",
   "keywords": [
     "gaplessly",
     "booking",

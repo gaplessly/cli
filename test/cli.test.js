@@ -53,12 +53,12 @@ test('--all follows nextCursor until it is null', async () => {
     url.searchParams.get('cursor') === 'page2'
       ? { body: { data: [{ id: 3 }], nextCursor: null } }
       : { body: { data: [{ id: 1 }, { id: 2 }], nextCursor: 'page2' } };
-  const { code, out } = await run(['clients', '--all', '--limit', '2']);
+  const { code, out } = await run(['guests', '--all', '--limit', '2']);
   assert.equal(code, 0);
   assert.deepEqual(JSON.parse(out), { data: [{ id: 1 }, { id: 2 }, { id: 3 }], nextCursor: null });
   assert.deepEqual(
     seen.map((r) => r.url),
-    ['/api/v1/clients?limit=2', '/api/v1/clients?limit=2&cursor=page2'],
+    ['/api/v1/guests?limit=2', '/api/v1/guests?limit=2&cursor=page2'],
   );
 });
 
@@ -94,7 +94,7 @@ test('gives up after three retries and says why', async () => {
 
 test('a 401 exits 3 with the API code, and never prints the key', async () => {
   respond = () => ({ status: 401, body: { error: 'That API key is not valid.', code: 'invalid_key' } });
-  const { code, out, err } = await run(['clients']);
+  const { code, out, err } = await run(['guests']);
   assert.equal(code, 3);
   assert.match(err, /401 invalid_key: That API key is not valid\./);
   assert.ok(!out.includes(KEY) && !err.includes(KEY), 'the key leaked into output');
@@ -110,7 +110,7 @@ test('a 403 missing scope also exits 3', async () => {
 test('refuses to send a key over plain HTTP to another machine', async () => {
   let out = '';
   let err = '';
-  const code = await main(['clients', '--base-url', 'http://example.com'], {
+  const code = await main(['guests', '--base-url', 'http://example.com'], {
     env: { GAPLESSLY_API_KEY: KEY },
     stdout: (s) => (out += s),
     stderr: (s) => (err += s),
@@ -122,12 +122,12 @@ test('refuses to send a key over plain HTTP to another machine', async () => {
 
 test('usage errors exit 2 without calling the API', async () => {
   respond = () => assert.fail('must not make a request');
-  assert.equal((await run(['clients'], { env: {} })).code, 2, 'no key');
+  assert.equal((await run(['guests'], { env: {} })).code, 2, 'no key');
   assert.equal((await run(['bookings'])).code, 2, 'unknown resource');
-  assert.equal((await run(['clients', '--from', '2026-10-01'])).code, 2, '--from on an unfiltered list');
+  assert.equal((await run(['guests', '--from', '2026-10-01'])).code, 2, '--from on an unfiltered list');
   assert.equal((await run(['organization', '--all'])).code, 2, '--all on a single record');
-  assert.equal((await run(['clients', '--all', '--cursor', 'x'])).code, 2, '--all with --cursor');
-  assert.equal((await run(['clients', '--nope'])).code, 2, 'unknown flag');
+  assert.equal((await run(['guests', '--all', '--cursor', 'x'])).code, 2, '--all with --cursor');
+  assert.equal((await run(['guests', '--nope'])).code, 2, 'unknown flag');
 });
 
 test('--help lists every resource', async () => {

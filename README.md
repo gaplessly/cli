@@ -7,7 +7,7 @@
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0d647f?style=flat-square"></a>
 </p>
 
-Read your Gaplessly data from a terminal or a script: clients, appointments, reservations, tables and the rest, as JSON. One command per API endpoint, every page fetched for you, and no dependencies.
+Read your Gaplessly data from a terminal or a script: guests, appointments, reservations, tables and the rest, as JSON. One command per API endpoint, every page fetched for you, and no dependencies.
 
 ## Install
 
@@ -38,7 +38,7 @@ In PowerShell: `$env:GAPLESSLY_API_KEY = "sk_live_..."`
 | Command | Returns | Scope |
 |---|---|---|
 | `gaplessly organization` | Your organization profile | `organization:read` |
-| `gaplessly clients` | Client directory | `clients:read` |
+| `gaplessly guests` | Guest directory | `guests:read` |
 | `gaplessly services` | Services you offer | `services:read` |
 | `gaplessly providers` | Staff who take appointments | `providers:read` |
 | `gaplessly appointments` | Appointments, filterable by start time | `appointments:read` |
@@ -62,8 +62,8 @@ In PowerShell: `$env:GAPLESSLY_API_KEY = "sk_live_..."`
 ## Examples
 
 ```bash
-# Every client, into a file
-gaplessly clients --all > clients.json
+# Every guest, into a file
+gaplessly guests --all > guests.json
 
 # One day of appointments
 gaplessly appointments --from 2026-10-01T00:00:00 --to 2026-10-02T00:00:00

@@ -44,7 +44,7 @@ Times
 
 Examples
   gaplessly organization
-  gaplessly clients --all > clients.json
+  gaplessly guests --all > guests.json
   gaplessly appointments --from 2026-10-01T00:00:00 --to 2026-10-02T00:00:00
 
 Docs: https://gaplessly.com/docs`;
