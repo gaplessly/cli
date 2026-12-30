@@ -7,7 +7,7 @@
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0d647f?style=flat-square"></a>
 </p>
 
-Read your Gaplessly data from a terminal or a script: guests, appointments, reservations, tables and the rest, as JSON. One command per API endpoint, every page fetched for you, and no dependencies.
+Read your Gaplessly data from a terminal or a script: guests, appointments, reservations, tables and the rest, as JSON. One command per list, every page fetched for you, and no dependencies.
 
 ## Install
 

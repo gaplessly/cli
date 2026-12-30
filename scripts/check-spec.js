@@ -1,4 +1,4 @@
-// Fails when the CLI and the live API disagree: an /api/v1 endpoint with no
+// Fails when the CLI and the live API disagree: an /api/v1 list with no
 // command, a command for an endpoint that is gone, or a list whose from/to
 // filters changed. Runs in CI against https://gaplessly.com/openapi.json.
 import assert from 'node:assert/strict';
@@ -8,7 +8,7 @@ const res = await fetch(process.env.GAPLESSLY_OPENAPI_URL ?? 'https://gaplessly.
 assert.ok(res.ok, `could not fetch the OpenAPI document: ${res.status}`);
 const spec = await res.json();
 
-const live = Object.entries(spec.paths).filter(([path, item]) => path.startsWith('/api/v1/') && item.get);
+const live = Object.entries(spec.paths).filter(([path, item]) => path.startsWith('/api/v1/') && item.get && !path.includes('{') && path !== '/api/v1/availability'); // single records and the availability search have no command
 const ours = new Map(Object.values(RESOURCES).map((r) => [r.path, r]));
 
 for (const [path, item] of live) {
